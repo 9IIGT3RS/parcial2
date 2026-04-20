@@ -4,11 +4,17 @@ require('dotenv').config();
 
 const app = express();
 
+// Middlewares globales
 app.use(cors());
 app.use(express.json());
 
+// Ruta de prueba
 app.get('/', (req, res) => {
     res.json({ message: 'API Pump Planner funcionando' });
 });
+
+// Rutas
+const authRoutes = require('./routes/auth.routes');
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
