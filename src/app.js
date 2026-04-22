@@ -20,6 +20,7 @@ app.use('/api/auth', authRoutes);
 const exerciseRoutes = require('./routes/exerciseRoutes');
 app.use('/api/exercises', exerciseRoutes);
 
-
+const planRoutes = require('./routes/planRoutes');
+app.use('/api/plans', planRoutes);
 
 module.exports = app;

@@ -4,7 +4,15 @@ const Exercise = require('../models/exerciseModel');
 // @route   GET /api/exercises
 const getExercises = async (req, res) => {
     try {
-        const exercises = await Exercise.find();
+        const { muscle } = req.query;
+
+        let query = {};
+
+        if (muscle) {
+            query.targetMuscles = muscle;
+        }
+
+        const exercises = await Exercise.find(query);
 
         res.json(exercises);
     } catch (error) {
