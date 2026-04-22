@@ -17,4 +17,9 @@ app.get('/', (req, res) => {
 const authRoutes = require('./routes/auth.routes');
 app.use('/api/auth', authRoutes);
 
+const exerciseRoutes = require('./routes/exerciseRoutes');
+app.use('/api/exercises', exerciseRoutes);
+
+
+
 module.exports = app;

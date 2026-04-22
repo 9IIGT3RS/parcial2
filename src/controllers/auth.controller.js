@@ -4,7 +4,7 @@ const generateToken = require('../utils/generateToken');
 // POST /api/auth/register
 const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
-
+  console.log('ENTRANDO A REGISTER');
   // Validación básica de campos
   if (!name || !email || !password) {
     return res.status(400).json({ message: 'Todos los campos son obligatorios' });
@@ -12,7 +12,7 @@ const registerUser = async (req, res) => {
 
   try {
     // Verificar si el email ya está registrado
-    const userExists = await User.findOne({ email });
+    const userExists = await User.findOne({ email: email.toLowerCase() });
     if (userExists) {
       return res.status(400).json({ message: 'El email ya está registrado' });
     }
@@ -31,7 +31,11 @@ const registerUser = async (req, res) => {
       token: generateToken(user._id),
     });
   } catch (error) {
-    res.status(500).json({ message: 'Error en el servidor', error: error.message });
+    console.error('ERROR COMPLETO:', error);
+    res.status(500).json({
+      message: 'Error en el servidor',
+      error: error.message
+    });
   }
 };
 
@@ -46,7 +50,7 @@ const loginUser = async (req, res) => {
 
   try {
     // Buscar usuario por email
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
       return res.status(401).json({ message: 'Credenciales inválidas' });
     }
@@ -68,7 +72,11 @@ const loginUser = async (req, res) => {
       token: generateToken(user._id),
     });
   } catch (error) {
-    res.status(500).json({ message: 'Error en el servidor', error: error.message });
+    console.error('ERROR COMPLETO:', error);
+    res.status(500).json({
+      message: 'Error en el servidor',
+      error: error.message
+    });
   }
 };
 
