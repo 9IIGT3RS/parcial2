@@ -70,8 +70,8 @@ const updatePlan = async (req, res) => {
             return res.status(401).json({ message: 'No autorizado' });
         }
 
-        plan.name = req.body.name || plan.name;
-        plan.exercises = req.body.exercises || plan.exercises;
+        plan.name = req.body.name !== undefined ? req.body.name : plan.name;
+        plan.exercises = req.body.exercises !== undefined ? req.body.exercises : plan.exercises;
 
         const updatedPlan = await plan.save();
 
